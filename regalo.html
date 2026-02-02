@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi vida</title>
+    <style>
+        body { 
+            margin: 0; 
+            background-color: #000; 
+            overflow: hidden; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+        }
+        canvas { display: block; }
+        #ui { 
+            position: absolute; 
+            top: 50%; 
+            left: 50%; 
+            transform: translate(-50%, -50%); 
+            z-index: 10; 
+        }
+        button {
+            padding: 15px 40px; 
+            font-size: 18px; 
+            background: transparent; 
+            color: #d8b4fe; /* Morado claro */
+            border: 2px solid #d8b4fe; 
+            border-radius: 50px; 
+            cursor: pointer; 
+            transition: 0.3s;
+            text-transform: uppercase; 
+            letter-spacing: 2px;
+            box-shadow: 0 0 15px rgba(216, 180, 254, 0.2);
+        }
+        button:hover { 
+            background: #d8b4fe; 
+            color: #000; 
+            box-shadow: 0 0 40px #d8b4fe; 
+        }
+    </style>
+</head>
+<body>
+
+    <div id="ui">
+        <button onclick="startSequence()">Presiona aquí, mi amor</button>
+    </div>
+    <canvas id="canvas"></canvas>
+
+    <script>
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let animationActive = false;
+
+        const phrases = [
+            "Buenos días mi vidaa",
+            "espero que hoy te vaya super bien",
+            "te amo demasiado",
+            "recuerda que eres una tesa",
+            "y siempre te escogería",
+            "en esta y en mil vidas",
+            "porque eres la luz de mis días"
+        ];
+        
+        let currentPhraseIndex = 0;
+
+        function initCanvas() {
+            canvas.width = window.innerWidth;
